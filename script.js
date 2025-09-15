@@ -1,4 +1,3 @@
-// script.js
 const elements = [
   // 1 - 10
   { number: 1, symbol: "H", name: "Hydrogen", mass: "1.008", group: "nonmetal" },
@@ -137,15 +136,42 @@ const elements = [
 
 // Render ke halaman
 const container = document.getElementById("periodic-table");
+const infoBox = document.getElementById("info");
 
 elements.forEach(el => {
   const div = document.createElement("div");
-  div.classList.add("element", el.group);
+  div.classList.add("element");
+
+  // mapping kategori group ke class css
+  let groupClass = "";
+  if (el.group.includes("alkali") && !el.group.includes("earth")) groupClass = "alkali";
+  else if (el.group.includes("alkaline")) groupClass = "alkaline";
+  else if (el.group.includes("transition")) groupClass = "transition";
+  else if (el.group.includes("post")) groupClass = "post";
+  else if (el.group.includes("metalloid")) groupClass = "metalloid";
+  else if (el.group.includes("nonmetal")) groupClass = "nonmetal";
+  else if (el.group.includes("halogen")) groupClass = "halogen";
+  else if (el.group.includes("noble")) groupClass = "noble";
+  else if (el.group.includes("lanthanide")) groupClass = "lanthanide";
+  else if (el.group.includes("actinide")) groupClass = "actinide";
+
+  div.classList.add(groupClass);
+
   div.innerHTML = `
     <span class="number">${el.number}</span>
     <span class="symbol">${el.symbol}</span>
     <span class="mass">${el.mass}</span>
   `;
-  div.title = `${el.name} (${el.symbol})\nMass: ${el.mass}`;
+
+  // klik elemen → update info panel
+  div.addEventListener("click", () => {
+    infoBox.innerHTML = `
+      <h2>${el.name} (${el.symbol})</h2>
+      <p><strong>Nomor Atom:</strong> ${el.number}</p>
+      <p><strong>Massa Atom:</strong> ${el.mass}</p>
+      <p><strong>Kategori:</strong> ${el.group}</p>
+    `;
+  });
+
   container.appendChild(div);
 });
